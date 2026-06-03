@@ -1,0 +1,31 @@
+<?js
+    var data = this.sidebar
+
+    if(Array.isArray(data.sections)) {
+
+        data.sections.forEach(function(section) {
+            if(section.items.length > 0) { ?>
+
+            <div class="sidebar-section-title with-arrow" data-isopen="true" id="<?js= section.id?>">
+                <div><?js= section.name ?></div>
+                <svg><use xlink:href="#down-icon"></use></svg>
+            </div>
+            <div class="sidebar-section-children-container">
+
+                <?js
+                section.items.forEach(function(item) { ?>
+                    <div class="sidebar-section-children">
+                        <?js= item.anchor ?>
+                        <?js if (item.children && item.children.length) { ?>
+                        <div class="sidebar-section-subchildren">
+                            <?js item.children.forEach(function(child) { ?>
+                                <?js= child.link ?>
+                            <?js }) ?>
+                        </div>
+                        <?js } ?>
+                    </div>
+
+                <?js }) ?>
+            </div>
+
+<?js }})}?>
