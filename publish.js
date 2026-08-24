@@ -418,6 +418,31 @@ function attachModuleSymbols(doclets, modules) {
     });
 }
 
+/**
+ * Get display name for a method, using @route tag or quoted name pattern.
+ * Handles: @function "GET /api/cpu" → <span class="route-method route-get">GET</span> /api/cpu
+ */
+function getRouteDisplayName(method) {
+    // First try @route tag
+    if (method.tags) {
+        const routeTag = method.tags.find(t => t.title === 'route');
+        if (routeTag && routeTag.value) {
+            const parts = routeTag.value.match(/^(GET|POST|PUT|DELETE|PATCH|ALL)\s+(.*)/);
+            if (parts) {
+                return `<span class="route-method route-${parts[1].toLowerCase()}">${parts[1]}</span> ${parts[2]}`;
+            }
+        }
+    }
+    // Then try to parse from the function name (e.g. "GET /api/cpu" or "postMessage: xxx")
+    let name = method.name || '';
+    name = name.replace(/^"(.*)"$/, '$1');
+    const routeMatch = name.match(/^(GET|POST|PUT|DELETE|PATCH|ALL)\s+(\/.*)/);
+    if (routeMatch) {
+        return `<span class="route-method route-${routeMatch[1].toLowerCase()}">${routeMatch[1]}</span> ${routeMatch[2]}`;
+    }
+    return name;
+}
+
 function buildSidebarMembers({
     items,
     itemHeading,
@@ -468,9 +493,10 @@ function buildSidebarMembers({
 
                 if (methods.length) {
                     methods.forEach(function (method) {
+                        const displayName = getRouteDisplayName(method);
                         const itemChild = {
                             name: method.name,
-                            link: linktoFn(method.longname, method.name),
+                            link: linktoFn(method.longname, displayName),
                         };
 
                         currentItem.children.push(itemChild);
