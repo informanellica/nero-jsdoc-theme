@@ -1171,3 +1171,22 @@ h4,
 
 }
 
+/* === nero-jsdoc-theme: Route method badges === */
+.route-method {
+	display: inline-block;
+	font-size: 0.75em;
+	font-weight: bold;
+	padding: 1px 5px;
+	border-radius: 3px;
+	margin-right: 4px;
+	color: #fff;
+	vertical-align: middle;
+	line-height: 1.4;
+}
+.route-get    { background: #28a745; }
+.route-post   { background: #007bff; }
+.route-put    { background: #fd7e14; }
+.route-delete { background: #dc3545; }
+.route-patch  { background: #20c997; }
+.route-all    { background: #6f42c1; }
+
