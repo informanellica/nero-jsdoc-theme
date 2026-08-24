@@ -429,18 +429,20 @@ function getRouteDisplayName(method) {
         if (routeTag && routeTag.value) {
             const parts = routeTag.value.match(/^(GET|POST|PUT|DELETE|PATCH|ALL)\s+(.*)/);
             if (parts) {
-                return `<span class="route-method route-${parts[1].toLowerCase()}">${parts[1]}</span> ${parts[2]}`;
+                return `<span class="route-method route-${parts[1].toLowerCase()}">${parts[1]}</span> ${htmlsafe(parts[2])}`;
             }
         }
     }
-    // Then try to parse from the function name (e.g. "GET /api/cpu" or "postMessage: xxx")
-    let name = method.name || '';
-    name = name.replace(/^"(.*)"$/, '$1');
-    const routeMatch = name.match(/^(GET|POST|PUT|DELETE|PATCH|ALL)\s+(\/.*)/);
+    // Then try to parse from the function name (e.g. "GET /api/cpu" or "postMessage: xxx").
+    // Only strip the quotes when it's actually a route match -- otherwise return
+    // method.name untouched, same as every other caller of linktoFn does.
+    const rawName = method.name || '';
+    const unquoted = rawName.replace(/^"(.*)"$/, '$1');
+    const routeMatch = unquoted.match(/^(GET|POST|PUT|DELETE|PATCH|ALL)\s+(\/.*)/);
     if (routeMatch) {
-        return `<span class="route-method route-${routeMatch[1].toLowerCase()}">${routeMatch[1]}</span> ${routeMatch[2]}`;
+        return `<span class="route-method route-${routeMatch[1].toLowerCase()}">${routeMatch[1]}</span> ${htmlsafe(routeMatch[2])}`;
     }
-    return name;
+    return rawName;
 }
 
 function buildSidebarMembers({
